@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ace attorney - dossier de fleurenoul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* le bureau */
+  body {
+    margin: 0;
+    background: #3b2a20;
+    color: #2a2318;
+    font-family: "Special Elite", "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  a { color: #8a1c1c; }
+
+  .retour {
+    display: inline-block;
+    margin: 14px 0 0 14px;
+    color: #f0e3c4;
+    font-size: 14px;
+  }
+
+  /* la feuille */
+  .feuille {
+    position: relative;
+    max-width: 720px;
+    margin: 26px auto 60px;
+    padding: 50px 56px 60px 80px;
+    background: #f3ecd8;
+    box-shadow: 3px 6px 0 rgba(0,0,0,0.35);
+    transform: rotate(-0.4deg);
+  }
+
+  /* les trous du classeur */
+  .feuille::before {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 120px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #3b2a20;
+    box-shadow: 0 260px 0 #3b2a20, 0 520px 0 #3b2a20;
+  }
+
+  /* bout de scotch */
+  .scotch {
+    position: absolute;
+    top: -14px;
+    left: 45%;
+    width: 110px;
+    height: 30px;
+    background: rgba(255, 250, 220, 0.55);
+    border: 1px solid rgba(0,0,0,0.06);
+    transform: rotate(3deg);
+  }
+
+  .entete {
+    text-align: center;
+    border-bottom: 2px solid #2a2318;
+    padding-bottom: 14px;
+  }
+
+  .entete .petit { font-size: 13px; letter-spacing: 2px; }
+
+  .entete h1 {
+    font-size: 30px;
+    font-weight: normal;
+    margin: 8px 0 4px;
+  }
+
+  .infos-affaire { margin: 18px 0 0; }
+  .infos-affaire td { padding: 1px 12px 1px 0; vertical-align: top; }
+  .infos-affaire td:first-child { white-space: nowrap; }
+
+  /* tampon rouge */
+  .tampon {
+    position: absolute;
+    top: 40px;
+    right: 30px;
+    border: 3px solid #b3261e;
+    color: #b3261e;
+    padding: 2px 10px;
+    font-size: 17px;
+    letter-spacing: 2px;
+    transform: rotate(12deg);
+    opacity: 0.75;
+  }
+
+  h2 {
+    font-size: 17px;
+    font-weight: normal;
+    text-decoration: underline;
+    margin: 34px 0 10px;
+  }
+
+  p { margin: 0 0 12px; }
+
+  .parole b { font-weight: normal; text-transform: uppercase; }
+
+  /* les annotations au stylo */
+  .stylo {
+    font-family: "Caveat", "Comic Sans MS", cursive;
+    color: #b3261e;
+    font-size: 22px;
+    line-height: 1.1;
+  }
+
+  .marge {
+    float: right;
+    width: 150px;
+    margin: 0 -40px 8px 14px;
+    transform: rotate(-4deg);
+  }
+
+  /* le témoignage */
+  .temoignage {
+    border: 2px dashed #2a2318;
+    padding: 14px 18px;
+    margin-top: 10px;
+  }
+
+  .temoignage-titre {
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .temoignage-titre span { color: #b3261e; }
+
+  details {
+    border-bottom: 1px dotted #9c8f73;
+    padding: 6px 0;
+  }
+
+  details:last-child { border-bottom: none; }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary .presser {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 12px;
+    border: 1px solid #2a2318;
+    padding: 0 6px;
+    background: #e6dcc0;
+  }
+
+  details[open] summary .presser { background: #2a2318; color: #f3ecd8; }
+
+  .reponse {
+    margin: 8px 0 4px 20px;
+    padding-left: 12px;
+    border-left: 3px solid #b3261e;
+    font-size: 14px;
+  }
+
+  .reponse .cri {
+    font-family: "Caveat", cursive;
+    color: #b3261e;
+    font-size: 26px;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  /* tableaux tapés à la machine */
+  table.liste { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.liste th { text-align: left; font-weight: normal; border-bottom: 2px solid #2a2318; padding: 4px 6px; }
+  table.liste td { border-bottom: 1px solid #c9bc9b; padding: 5px 6px; vertical-align: top; }
+
+  .barre { text-decoration: line-through; }
+
+  /* le verdict */
+  .verdict {
+    margin: 46px auto 0;
+    width: fit-content;
+    text-align: center;
+    border: 3px solid #b3261e;
+    color: #b3261e;
+    padding: 8px 24px;
+    transform: rotate(-6deg);
+  }
+
+  .verdict .gros { font-size: 34px; letter-spacing: 6px; display: block; }
+
+  .signature {
+    margin-top: 40px;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  .signature .stylo { font-size: 28px; color: #1f3a8a; }
+
+  .bande-son { margin-top: 10px; }
+  .video-musique { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video-musique iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  @media (max-width: 640px) {
+    .feuille { padding: 40px 18px 40px 40px; margin: 16px 8px 40px; transform: none; }
+    .feuille::before { left: 12px; width: 14px; height: 14px; }
+    .tampon { position: static; display: block; width: fit-content; margin: 0 auto 14px; font-size: 12px; transform: rotate(-3deg); }
+    .marge { float: none; width: auto; margin: 0 0 10px; transform: rotate(-1deg); }
+    .infos-affaire td:first-child { white-space: normal; }
+  }
+  /* ===== easter egg ace attorney 7 ===== */
+  .aa7 {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .aa7[hidden] { display: none; }
+
+  .aa7-fond { position: absolute; inset: 0; background: rgba(0,0,0,0.8); }
+
+  .aa7-boite {
+    position: relative;
+    z-index: 2;
+    width: min(760px, 92vw);
+    background: #f3ecd8;
+    border: 3px solid #b3261e;
+    padding: 18px 18px 14px;
+    transform: rotate(-1deg);
+  }
+
+  .aa7-titre {
+    text-align: center;
+    color: #b3261e;
+    font-size: clamp(20px, 4.4vw, 34px);
+    letter-spacing: 1px;
+    line-height: 1.2;
+    margin: 8px 40px 14px;
+  }
+
+  .aa7-video { aspect-ratio: 16 / 9; background: #000; }
+  .aa7-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  .aa7-sous { text-align: center; font-size: 13px; margin: 10px 0 0; }
+
+  .aa7-fermer {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    border: 1px solid #2a2318;
+    background: #e6dcc0;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 0 6px;
+    cursor: pointer;
+    color: #2a2318;
+  }
+
+</style>
+</head>
+<body>
+
+<a class="retour" href="index.html">&larr; retour au dossier</a>
+
+<div class="feuille">
+  <div class="scotch"></div>
+  <div class="tampon">AFFAIRE FLEURENOUL</div>
+
+  <div class="entete">
+    <div class="petit">TRIBUNAL DE DISTRICT</div>
+    <h1>Compte rendu d'audience</h1>
+    <div class="petit">transcription officielle — ne pas plier</div>
+  </div>
+
+  <table class="infos-affaire">
+    <tr><td>Accusé :</td><td>Fleurenoul</td></tr>
+    <tr><td>Chef d'accusation :</td><td>« n'est pas vraiment fan d'Ace Attorney »</td></tr>
+    <tr><td>Défense :</td><td>Phoenix Wright (+ Maya et Trucy)</td></tr>
+    <tr><td>Accusation :</td><td>Benjamin Hunter <span class="barre">(a demandé à être remplacé)</span></td></tr>
+  </table>
+
+  <h2>1. Ouverture</h2>
+  <p class="parole"><b>Hunter :</b> Votre Honneur, l'accusé est mon fils. Je demande à être remplacé.</p>
+  <p class="parole"><b>Phoenix :</b> <i>Notre</i> fils.</p>
+  <p class="parole"><b>Le juge :</b> Demande refusée. Personne d'autre ne voulait venir.</p>
+
+  <div class="marge stylo">narumitsu confirmé par la cour ✓</div>
+
+  <h2>2. Les témoins</h2>
+  <table class="liste">
+    <tr><th>Témoin</th><th>Déclaration</th><th>La cour</th></tr>
+    <tr><td>Dick Tektiv</td><td>« Il a jamais mis les pieds dans un tribunal. »</td><td class="stylo">rejeté, il a le sien</td></tr>
+    <tr><td>Godot</td><td>« Un vrai fan, c'est comme un café : noir et amer. »</td><td class="stylo">rejeté, ça veut rien dire</td></tr>
+    <tr><td>Pearl Fey</td><td>« Phoenix et Maya sont faits l'un pour l'autre ! »</td><td class="stylo">rejeté, cf. narumitsu</td></tr>
+  </table>
+
+  <div class="marge stylo" style="margin-top:14px;">hunter a touché son jabot 14 fois</div>
+
+  <h2>3. La preuve décisive</h2>
+  <p>Trucy sort de son chapeau le dossier complet de Fleurenoul : un Court Record, un tribunal, et cette page. Personne ne fait tout ça sans être fan.</p>
+
+  <div class="verdict">
+    VERDICT
+    <span class="gros">NON COUPABLE</span>
+    Fleurenoul est officiellement un vrai fan
+  </div>
+
+  <p class="parole" style="margin-top:34px;"><b>Hunter :</b> Je n'ai jamais été aussi content de perdre.</p>
+
+  <div class="signature">
+    Transcription certifiée conforme par le greffier,<br>
+    <span class="stylo">option228</span>
+  </div>
+
+  <p class="stylo" style="font-size:17px;margin-top:22px;">dossier n°7 : en cours d'instruction…</p>
+</div>
+
+<!-- easter egg : la pop-up d'ace attorney 7 -->
+<div id="aa7" class="aa7" hidden>
+  <div class="aa7-fond"></div>
+  <div class="aa7-boite">
+    <button type="button" class="aa7-fermer">fermer</button>
+    <div class="aa7-titre">ACE ATTORNEY 7 A ÉTÉ ANNONCÉEEEEEEE 🎉🥳🎉</div>
+    <div class="aa7-video"></div>
+    <p class="aa7-sous">(oui c'est vrai, ça s'appelle Ace Attorney: Next Chapter, annoncé aux Game Awards le 10 décembre)</p>
+  </div>
+</div>
+
+<script>
+  // easter egg : cliquer 7 fois sur le tampon du verdict
+  // pour changer de vidéo : remplace le code ci-dessous (ce qu'il y a après v= dans le lien YouTube)
+  var TRAILER = "ib9D7QbWUHw";
+
+  var tampon = document.querySelector(".verdict");
+  var popup = document.getElementById("aa7");
+  var zoneVideo = popup.querySelector(".aa7-video");
+  var clics = 0, minuteur;
+
+  function ouvrir() {
+    zoneVideo.innerHTML = '<iframe src="https://www.youtube.com/embed/' + TRAILER +
+      '?autoplay=1&rel=0" title="Ace Attorney 7 - trailer" allow="autoplay; encrypted-media; picture-in-picture" ' +
+      'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    popup.hidden = false;
+  }
+
+  function fermer() {
+    popup.hidden = true;
+    zoneVideo.innerHTML = "";   // coupe la vidéo
+  }
+
+  tampon.addEventListener("click", function () {
+    clics++;
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () { clics = 0; }, 1500);
+    tampon.animate([
+      { transform: "rotate(-6deg)" },
+      { transform: "rotate(-3deg) scale(1.04)" },
+      { transform: "rotate(-6deg)" }
+    ], { duration: 180 });
+    if (clics >= 7) { clics = 0; ouvrir(); }
+  });
+
+  popup.querySelector(".aa7-fermer").addEventListener("click", fermer);
+  popup.querySelector(".aa7-fond").addEventListener("click", fermer);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !popup.hidden) fermer(); });
+</script>
+<script src="musique.js"></script>
+</body>
+</html>
